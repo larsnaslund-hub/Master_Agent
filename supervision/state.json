@@ -58,6 +58,11 @@
           "cron": "0 8 * * 1"
         }
       ]
+    },
+    {
+      "message": "Ping: confirm you are alive on the managed deployment and report status.",
+      "reply": "Pong — I'm alive on the managed deployment. Status report:\n\n- **Time now:** 2026-11-29 20:20 UTC (Sunday)\n- **Board snapshot:** 1 agent — `career-watcher` (active), cron `0 8 * * 1` (Mondays 08:00), `last_report: null` → no digest has been produced yet\n- **Live check:** the worker registry on this deployment currently shows **no registered worker agents**, and there is one **pending directive** queued: `create_agent` for `career-watcher` with the full instructions and the Monday 08:00 schedule. So the agent from the snapshot exists as a queued creation on this deployment but hasn't been materialized yet.\n- **Environment:** empty — no stale config or failing checks detected\n- **Next scheduled run:** Monday 2026-11-30 08:00 UTC (tomorrow), when the weekly Swedish Opportunity Digest should go out to lars.naslund@proton.me per the career-watch workflow\n\nNothing needs fixing right now; the pending `create_agent` directive is already queued and should be applied by the bridge.\n\n```actions\n[]\n```",
+      "actions": []
     }
   ]
 }

@@ -39,3 +39,12 @@ python3 vibe_bridge.py "What are my agents doing?"
 ```
 
 `MISTRAL_API_KEY` must be set in the environment; it is never printed or stored.
+
+## Two Python environments (important)
+
+- The **bridge** (`vibe_bridge.py`) runs with the system `python3` and needs
+  `mcp>=2.2,<3` installed there (required by `mistralai-vibe-harness`).
+- The **Vibe MCP server** (`mcp_server.py`) uses FastMCP v1 API and runs in the
+  project venv `.venv-mcp` with `mcp<2` pinned; `~/.vibe/config.toml` points the
+  `master-agent` MCP server at `.venv-mcp/bin/python`. Do not install `mcp<2`
+  into the system Python — it breaks the bridge import chain.
