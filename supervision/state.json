@@ -26,6 +26,11 @@
           "cron_expression": "0 8 * * *"
         }
       ]
+    },
+    {
+      "message": "Hi Master, confirm you are live and summarize what you supervise.",
+      "reply": "I'm live. Confirmed at **2026-11-29 19:00:46 UTC**.\n\nHere's what I supervise as the Master agent:\n\n**Current board state:** The supervision board is empty — no worker agents are registered yet, and the environment check comes back clean/empty. So right now there's nothing in flight, which means we're starting from a blank slate.\n\n**What I'm responsible for:**\n1. **Worker agents** — I create agents (`create_agent`), send them tasks (`send_work`), read their output (`read_agent_work`), reschedule their timing (`reschedule_agent`), and refine their instructions when I see mistakes or a better approach (`update_agent_instructions`).\n2. **The environment** — I monitor it with `check_environment` and fix issues like stale config, failing checks, or missing tooling via `improve_environment`.\n3. **Coordination** — I keep the board in sync (`sync_board`) and can pull pending directives (`get_pending_directives`) so nothing falls through the cracks.\n\nIn short: I'm the conversational supervisor. You give me a goal, I spin up the right worker agents, dispatch work to them, watch what comes back, and coach them until the job is done — while keeping the environment healthy along the way.\n\nWhenever you're ready, give me a task and I'll put the board to work.\n\n```actions\n[]\n```",
+      "actions": []
     }
   ]
 }
