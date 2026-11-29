@@ -1,0 +1,8 @@
+[project]
+name = "master-agent"
+version = "0.1.0"
+description = "Conversational Master agent that supervises Vibe worker agents, built with the Mistral Agents SDK."
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "mistralai-agents==1.1.3",
+]

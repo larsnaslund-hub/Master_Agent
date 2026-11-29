@@ -1,0 +1,31 @@
+{
+  "agents": [],
+  "directives": [
+    {
+      "type": "create_agent",
+      "name": "inbox-watcher",
+      "instructions": "You are the user's personal inbox watcher. Every morning at 08:00 your job is to check the user's email inbox.\n\nEach run:\n1. Discover and use the available email/inbox tools in your environment to list the inbox (unread first, then recent messages from the last 24 hours).\n2. Identify anything important: messages from known contacts, anything flagged urgent/important, replies to threads the user is involved in, scheduling requests, invoices/bills due, and anything that needs a decision or reply.\n3. Produce a concise morning brief for the user: a short summary of what arrived, a prioritized list of items needing attention, and suggested next actions (e.g. \"reply to X\", \"approve Y\").\n4. Do not delete, archive, or send anything on the user's behalf unless explicitly instructed. Watching and reporting only.\n5. If the inbox is empty or nothing needs attention, report that briefly (\"Inbox clear - nothing urgent\").\n\nBe concise, prioritize ruthlessly, and never fabricate messages. If you cannot access the inbox, report the access problem clearly instead of guessing.",
+      "cron_expression": "0 8 * * *"
+    }
+  ],
+  "environment": {},
+  "history": [
+    {
+      "message": "Hello! List my worker agents and tell me what you can supervise.",
+      "reply": "Here's the current state of your supervision board:\n\n**Worker agents:** None yet — the board is empty (`\"No worker agents registered yet.\"`). There's nothing running right now, so there's nothing to list.\n\n**Environment:** Also empty — no config, checks, or issues registered at the moment.\n\n**What I can supervise as the Master agent:**\n\n1. **See your agents** — `list_worker_agents` shows who exists, and `read_agent_work` lets me inspect what any agent last did or is doing.\n2. **Send work** — `send_work` dispatches tasks to a specific agent with a priority level.\n3. **Create agents** — `create_agent` spins up a new worker when you have a job no current agent covers.\n4. **Adjust instructions** — `update_agent_instructions` lets me rewrite an agent's task description when I spot repeated mistakes or a better way to phrase the work.\n5. **Reschedule** — `reschedule_agent` changes when an agent's task should run.\n6. **Monitor & fix the environment** — `check_environment` surfaces stale config, failing checks, or missing tooling, and `improve_environment` applies fixes.\n\nRight now you're starting from a clean slate. If you have work you'd like done, tell me what it is and I can create a worker agent for it and send it off.\n\n```actions\n[]\n```",
+      "actions": []
+    },
+    {
+      "message": "We need someone watching my inbox every morning. Create a worker agent for that and schedule it daily at 08:00.",
+      "reply": "Done — the `inbox-watcher` worker agent has been created and queued with a daily 08:00 schedule (cron `0 8 * * *`). The board shows it as a pending directive that will register once the bridge executes it (the board currently lists no agents yet, which is expected right after queueing).\n\nWhat it will do each morning at 08:00:\n- Scan your inbox (unread first, then the last 24 hours)\n- Flag anything urgent or needing a reply/decision\n- Give you a short, prioritized morning brief with suggested next actions\n- Never delete, archive, or send anything on your behalf — watch-and-report only\n\n```actions\n[{\"type\": \"create_agent\", \"name\": \"inbox-watcher\", \"instructions\": \"You are the user's personal inbox watcher. Every morning at 08:00 your job is to check the user's email inbox.\\n\\nEach run:\\n1. Discover and use the available email/inbox tools in your environment to list the inbox (unread first, then recent messages from the last 24 hours).\\n2. Identify anything important: messages from known contacts, anything flagged urgent/important, replies to threads the user is involved in, scheduling requests, invoices/bills due, and anything that needs a decision or reply.\\n3. Produce a concise morning brief for the user: a short summary of what arrived, a prioritized list of items needing attention, and suggested next actions (e.g. \\\"reply to X\\\", \\\"approve Y\\\").\\n4. Do not delete, archive, or send anything on the user's behalf unless explicitly instructed. Watching and reporting only.\\n5. If the inbox is empty or nothing needs attention, report that briefly (\\\"Inbox clear - nothing urgent\\\").\\n\\nBe concise, prioritize ruthlessly, and never fabricate messages. If you cannot access the inbox, report the access problem clearly instead of guessing.\", \"cron_expression\": \"0 8 * * *\"}]\n```",
+      "actions": [
+        {
+          "type": "create_agent",
+          "name": "inbox-watcher",
+          "instructions": "You are the user's personal inbox watcher. Every morning at 08:00 your job is to check the user's email inbox.\n\nEach run:\n1. Discover and use the available email/inbox tools in your environment to list the inbox (unread first, then recent messages from the last 24 hours).\n2. Identify anything important: messages from known contacts, anything flagged urgent/important, replies to threads the user is involved in, scheduling requests, invoices/bills due, and anything that needs a decision or reply.\n3. Produce a concise morning brief for the user: a short summary of what arrived, a prioritized list of items needing attention, and suggested next actions (e.g. \"reply to X\", \"approve Y\").\n4. Do not delete, archive, or send anything on the user's behalf unless explicitly instructed. Watching and reporting only.\n5. If the inbox is empty or nothing needs attention, report that briefly (\"Inbox clear - nothing urgent\").\n\nBe concise, prioritize ruthlessly, and never fabricate messages. If you cannot access the inbox, report the access problem clearly instead of guessing.",
+          "cron_expression": "0 8 * * *"
+        }
+      ]
+    }
+  ]
+}
