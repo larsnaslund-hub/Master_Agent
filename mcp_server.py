@@ -17,6 +17,7 @@ supervision/state.json by the bridge). Requires MISTRAL_API_KEY in the env.
 from __future__ import annotations
 
 import asyncio
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +25,9 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 BRIDGE = Path(__file__).resolve().parent / "vibe_bridge.py"
+# The bridge needs mistralai + mcp>=2.2,<3, which the MCP venv (mcp<2) must not
+# have; run it with the system python3 that provides them.
+BRIDGE_PYTHON = shutil.which("python3") or sys.executable
 
 mcp = FastMCP("master-agent")
 
@@ -35,7 +39,7 @@ def master_chat(message: str) -> str:
     them tasks, change their schedules, improve their instructions, monitor and
     improve the environment, and create new agents."""
     proc = subprocess.run(
-        [sys.executable, str(BRIDGE), message],
+        [BRIDGE_PYTHON, str(BRIDGE), message],
         capture_output=True,
         text=True,
         timeout=240,
