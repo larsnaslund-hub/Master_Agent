@@ -17,11 +17,47 @@ It supervises the worker agents running in your Vibe environment.
 Every reply ends with an ` ```actions ` JSON block; the bridge applies those
 directives to `supervision/state.json`, and the Vibe side executes them.
 
+## Worker agents on the board
+
+Registered in `supervision/state.json`:
+
+- `career-watcher` — weekly career digest in Swedish, Mondays 08:00 (`0 8 * * 1`).
+- `library-watcher` — keeps the personal document library
+  (`~/Vibe_Projects/Library`, skeleton on GitHub as `larsnaslund-hub/Library`)
+  healthy: hourly sync of the Google Drive "Library Inbox" and Proton Mail into
+  `library/Unsorted/`, filing/categorizing/indexing of new documents, the Gmail
+  "Att rensa" cleanup labeling, and an integrity check
+  (`scripts/check_library.py`), with a short report on the board after each run.
+  Schedule: `0 * * * *` (once per hour).
+
+## Make worker agents visible in Vibe (Agents)
+
+Vibe lists custom agents from `~/.vibe/agents/*.toml` (user-level) or
+`./.vibe/agents/*.toml` (project-level) — the supervision board alone does not
+create them. To make a board agent show up under **Agents** in Vibe:
+
+- Automatic: `vibe_bridge.py` runs `scripts/apply_directives.py` after every chat,
+  which turns each pending `create_agent` directive into `~/.vibe/agents/<name>.toml`.
+- Manual (e.g. for `library-watcher` right now):
+  ```bash
+  cp agents/library-watcher.toml ~/.vibe/agents/
+  # or: python3 scripts/apply_directives.py
+  ```
+
+Then reload/restart Vibe and pick the agent with Shift+Tab or
+`vibe --agent library-watcher`. Scheduling stays on the supervision board —
+Vibe agent files have no cron key; the hourly library run is the Master's
+scheduled sync (`0 * * * *`).
+
 ## Files
 
 - `main.py` — the Master agent definition (model, instructions, tools).
-- `vibe_bridge.py` — local bridge: talk to the deployed agent and apply its actions.
+- `vibe_bridge.py` — local bridge: talk to the deployed agent, apply its actions,
+  and materialize `create_agent` directives into `~/.vibe/agents/`.
 - `supervision/state.json` — the supervision board shared between Master and Vibe.
+- `agents/library-watcher.toml` — ready-to-install Vibe agent file for the library watcher.
+- `scripts/apply_directives.py` — writes pending `create_agent` directives to
+  `~/.vibe/agents/<name>.toml` so they appear under Agents in Vibe.
 - `pyproject.toml` — project packaging; `agents deploy` builds from this.
 
 ## Run / deploy
