@@ -22,10 +22,9 @@ STATE_FILE = PROJECT / "supervision" / "state.json"
 VIBE_HOME = Path(os.environ.get("VIBE_HOME") or Path.home() / ".vibe")
 AGENTS_DIR = VIBE_HOME / "agents"
 
-TEMPLATE = """agent_type = "agent"
+TEMPLATE = """
 display_name = "{display}"
 description = "{description}"
-safety = "neutral"
 instructions = \"\"\"{instructions}\"\"\"
 """
 
