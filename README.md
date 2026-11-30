@@ -17,6 +17,19 @@ It supervises the worker agents running in your Vibe environment.
 Every reply ends with an ` ```actions ` JSON block; the bridge applies those
 directives to `supervision/state.json`, and the Vibe side executes them.
 
+## Worker agents on the board
+
+Registered in `supervision/state.json`:
+
+- `career-watcher` — weekly career digest in Swedish, Mondays 08:00 (`0 8 * * 1`).
+- `library-watcher` — keeps the personal document library
+  (`~/Vibe_Projects/Library`, skeleton on GitHub as `larsnaslund-hub/Library`)
+  healthy: hourly sync of the Google Drive "Library Inbox" and Proton Mail into
+  `library/Unsorted/`, filing/categorizing/indexing of new documents, the Gmail
+  "Att rensa" cleanup labeling, and an integrity check
+  (`scripts/check_library.py`), with a short report on the board after each run.
+  Schedule: `0 * * * *` (once per hour).
+
 ## Files
 
 - `main.py` — the Master agent definition (model, instructions, tools).
