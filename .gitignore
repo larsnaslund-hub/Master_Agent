@@ -1,2 +1,4 @@
 supervision/state.json
 .venv-mcp/
+__pycache__/
+*.pyc
