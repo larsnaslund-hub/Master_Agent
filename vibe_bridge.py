@@ -21,6 +21,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -95,6 +96,7 @@ def main() -> int:
     applied = apply_actions(state, actions)
     state.setdefault("history", []).append({"message": message, "reply": reply, "actions": actions})
     save_state(state)
+    subprocess.run([sys.executable, str(PROJECT / "scripts" / "apply_directives.py")], check=False)
     print(reply)
     print("\n--- bridge: applied %d directive(s) to supervision/state.json ---" % len(applied))
     for action in applied:
