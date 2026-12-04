@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import re
 import subprocess
 import sys
@@ -28,6 +29,22 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent
 STATE_FILE = PROJECT / "supervision" / "state.json"
 AGENT_NAME = "master-agent"
+
+
+def _load_env_key() -> None:
+    """Vibe Desktop signs in with the account and has no MISTRAL_API_KEY in the
+    environment; fall back to VIBE_HOME/.env (values stay in the process env,
+    never printed or stored)."""
+    if os.environ.get("MISTRAL_API_KEY"):
+        return
+    env_file = Path(os.environ.get("VIBE_HOME") or Path.home() / ".vibe") / ".env"
+    if not env_file.is_file():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def load_state() -> dict:
@@ -90,6 +107,7 @@ def main() -> int:
         print(__doc__)
         return 1
     message = " ".join(args)
+    _load_env_key()
     reply = asyncio.run(run_master(message, local=local))
     state = load_state()
     actions = parse_actions(reply)
